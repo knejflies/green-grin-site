@@ -199,7 +199,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(251, 251, 246, 0.94);
+      background: var(--paper);
       border-bottom: 1px solid rgba(18, 51, 36, 0.12);
       backdrop-filter: blur(14px);
     }
@@ -247,6 +247,7 @@
       width: 248px;
       height: auto;
       display: block;
+      mix-blend-mode: multiply;
     }
 
     .brand-mark {
@@ -1364,16 +1365,16 @@
     .lighting-panel span { color:rgba(255,255,255,.8); }
     .lighting-panel a { color:var(--white); font-size:1.15rem; font-weight:900; text-decoration:none; }
     @media (min-width:800px) {
-      .nav .wrap { justify-content:flex-start; }
+      .nav .wrap { position:relative; justify-content:center; }
       .nav-links { display:none; }
-      .site-menu-toggle { margin-left:0; order:0; }
+      .site-menu-toggle { position:absolute; left:0; top:50%; margin:0; transform:translateY(-50%); }
       .nav .brand { order:1; }
-      .nav .wrap > .button { order:3; }
+      .nav .wrap > .button { position:absolute; right:0; order:3; }
     }
     @media (max-width:799px) {
-      .nav .wrap { flex-wrap:wrap; padding:12px 0; }
+      .nav .wrap { position:relative; flex-wrap:wrap; justify-content:center; padding:12px 0; }
       .brand-logo { width:min(220px,62vw); }
-      .site-menu-toggle { margin-left:0; order:0; }
+      .site-menu-toggle { position:absolute; left:0; top:12px; margin:0; }
       .nav .brand { order:1; }
       .nav .wrap > .button { order:4; width:100%; }
       .lighting-grid { grid-template-columns:1fr; gap:24px; }
@@ -1408,7 +1409,6 @@
         <li><a href="https://portal.greengrinlawns.com/">Portal</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="button" href="#contact">Free Estimate</a>
     </div>
   </nav>
 
