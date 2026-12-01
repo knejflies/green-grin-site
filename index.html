@@ -1036,6 +1036,63 @@
       margin-top: 20px;
     }
 
+    .city-tabs {
+      padding: 86px 0 72px;
+      background: var(--paper);
+    }
+
+    .city-tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 18px;
+      list-style: none;
+    }
+
+    .city-tab {
+      min-height: 42px;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--pine);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 900;
+    }
+
+    .city-tab[aria-selected="true"],
+    .city-tab:hover,
+    .city-tab:focus {
+      border-color: var(--leaf);
+      background: var(--leaf);
+      color: #0b2114;
+    }
+
+    .city-panel {
+      display: none;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .city-panel.is-active {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .city-panel h3 { color: var(--pine); }
+    .city-panel p { margin-top: 8px; color: var(--muted); }
+    .city-panel .city-services { margin-top: 14px; color: var(--pine); font-weight: 800; }
+
+    @media (max-width: 680px) {
+      .city-panel.is-active { grid-template-columns: 1fr; }
+    }
+
     .tag {
       padding: 8px 11px;
       border-radius: var(--radius);
@@ -1309,13 +1366,15 @@
     @media (min-width:800px) {
       .nav .wrap { justify-content:flex-start; }
       .nav-links { display:none; }
-      .site-menu-toggle { margin-left:0; order:2; }
+      .site-menu-toggle { margin-left:0; order:0; }
+      .nav .brand { order:1; }
       .nav .wrap > .button { order:3; }
     }
     @media (max-width:799px) {
       .nav .wrap { flex-wrap:wrap; padding:12px 0; }
       .brand-logo { width:min(220px,62vw); }
-      .site-menu-toggle { margin-left:auto; }
+      .site-menu-toggle { margin-left:0; order:0; }
+      .nav .brand { order:1; }
       .nav .wrap > .button { order:4; width:100%; }
       .lighting-grid { grid-template-columns:1fr; gap:24px; }
     }
@@ -1333,7 +1392,9 @@
 
   <nav class="nav" aria-label="Main navigation">
     <div class="wrap">
-      <a class="services-side" href="#services">Services</a>
+      <button id="site-menu-toggle" class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-drawer" aria-label="Open services menu">
+        <span aria-hidden="true">☰</span><span>Services</span>
+      </button>
       <a class="brand" href="#top" aria-label="Green Grin Lawn and Landscape home">
         <img class="brand-logo" src="assets/green-grin-logo.webp" alt="Green Grin Lawn & Landscape" width="1142" height="248" decoding="async" />
       </a>
@@ -1347,9 +1408,6 @@
         <li><a href="https://portal.greengrinlawns.com/">Portal</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button id="site-menu-toggle" class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-drawer" aria-label="Open services menu">
-        <span aria-hidden="true">☰</span><span>Services</span>
-      </button>
       <a class="button" href="#contact">Free Estimate</a>
     </div>
   </nav>
@@ -1362,6 +1420,7 @@
     <nav>
       <a href="#top">Home</a>
       <a href="#services">Services</a>
+      <a href="#service-areas">Cities we serve</a>
       <a href="/lawn-care/">Lawn Care</a>
       <a href="/landscaping/">Landscaping</a>
       <a href="#christmas-lights">Christmas Lights</a>
@@ -1638,6 +1697,36 @@
       </div>
     </section>
 
+    <section class="city-tabs" id="service-areas">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">Local service, by city</span>
+          <h2>Choose your city to see what we offer there.</h2>
+          <p>Each city tab keeps the services and service details relevant to that neighborhood. Star customers can jump straight to the Star page for a local quote.</p>
+        </div>
+        <div class="city-tab-list" role="tablist" aria-label="Cities we serve">
+          <button class="city-tab" id="city-tab-caldwell" role="tab" aria-selected="true" aria-controls="city-panel-caldwell" data-city="caldwell">Caldwell</button>
+          <button class="city-tab" id="city-tab-nampa" role="tab" aria-selected="false" aria-controls="city-panel-nampa" data-city="nampa">Nampa</button>
+          <button class="city-tab" id="city-tab-meridian" role="tab" aria-selected="false" aria-controls="city-panel-meridian" data-city="meridian">Meridian</button>
+          <button class="city-tab" id="city-tab-boise" role="tab" aria-selected="false" aria-controls="city-panel-boise" data-city="boise">Boise</button>
+          <button class="city-tab" id="city-tab-eagle" role="tab" aria-selected="false" aria-controls="city-panel-eagle" data-city="eagle">Eagle</button>
+          <button class="city-tab" id="city-tab-kuna" role="tab" aria-selected="false" aria-controls="city-panel-kuna" data-city="kuna">Kuna</button>
+          <button class="city-tab" id="city-tab-star" role="tab" aria-selected="false" aria-controls="city-panel-star" data-city="star">Star</button>
+          <button class="city-tab" id="city-tab-middleton" role="tab" aria-selected="false" aria-controls="city-panel-middleton" data-city="middleton">Middleton</button>
+        </div>
+        <div class="city-panel is-active" id="city-panel-caldwell" role="tabpanel" aria-labelledby="city-tab-caldwell" data-city-panel="caldwell">
+          <div><h3>Lawn care and landscape service in Caldwell</h3><p>Weekly and bi-weekly mowing, edging, cleanups, fertilizer plans, shrub trimming, mulch, landscaping, and commercial maintenance.</p><div class="city-services">Serving homes, rentals, HOAs, and storefronts.</div></div><a class="button" href="#contact">Get a Caldwell quote</a>
+        </div>
+        <div class="city-panel" id="city-panel-nampa" role="tabpanel" aria-labelledby="city-tab-nampa" data-city-panel="nampa"><div><h3>Lawn care in Nampa</h3><p>Mowing, seasonal cleanups, fertilizer, landscaping, and property maintenance built around your schedule.</p><div class="city-services">Residential and commercial service available.</div></div><a class="button" href="#contact">Get a Nampa quote</a></div>
+        <div class="city-panel" id="city-panel-meridian" role="tabpanel" aria-labelledby="city-tab-meridian" data-city-panel="meridian"><div><h3>Lawn care in Meridian</h3><p>Clean, dependable mowing and landscape upkeep for homes, rentals, and businesses.</p><div class="city-services">Ask about recurring service and seasonal work.</div></div><a class="button" href="#contact">Get a Meridian quote</a></div>
+        <div class="city-panel" id="city-panel-boise" role="tabpanel" aria-labelledby="city-tab-boise" data-city-panel="boise"><div><h3>Lawn care in Boise</h3><p>Weekly mowing, cleanups, fertilizer, shrub care, and landscape refreshes across Boise.</p><div class="city-services">Route availability varies by neighborhood.</div></div><a class="button" href="#contact">Get a Boise quote</a></div>
+        <div class="city-panel" id="city-panel-eagle" role="tabpanel" aria-labelledby="city-tab-eagle" data-city-panel="eagle"><div><h3>Lawn care in Eagle</h3><p>Polished mowing, edging, cleanups, and landscape maintenance for Eagle properties.</p><div class="city-services">Request a property-specific quote.</div></div><a class="button" href="#contact">Get an Eagle quote</a></div>
+        <div class="city-panel" id="city-panel-kuna" role="tabpanel" aria-labelledby="city-tab-kuna" data-city-panel="kuna"><div><h3>Lawn care in Kuna</h3><p>Reliable mowing, cleanups, fertilizer plans, and landscaping for Kuna homes and businesses.</p><div class="city-services">Tell us what your yard needs.</div></div><a class="button" href="#contact">Get a Kuna quote</a></div>
+        <div class="city-panel" id="city-panel-star" role="tabpanel" aria-labelledby="city-tab-star" data-city-panel="star"><div><h3>Lawn care and landscaping in Star</h3><p>Green Grin offers mowing, edging, spring and fall cleanups, fertilizer plans, shrub trimming, mulch, landscaping, and commercial maintenance in Star.</p><div class="city-services">Star service is available by route and property type.</div></div><a class="button" href="/service-areas/star/">See Star services</a></div>
+        <div class="city-panel" id="city-panel-middleton" role="tabpanel" aria-labelledby="city-tab-middleton" data-city-panel="middleton"><div><h3>Lawn care in Middleton</h3><p>Dependable mowing, cleanups, fertilizer, and landscape care for Middleton properties.</p><div class="city-services">Reach out for current route availability.</div></div><a class="button" href="#contact">Get a Middleton quote</a></div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
         <aside class="contact-card">
@@ -1770,6 +1859,34 @@
         navigator.serviceWorker.register("/service-worker.js").catch(() => null);
       });
     }
+
+    (() => {
+      const tabs = [...document.querySelectorAll(".city-tab")];
+      const panels = [...document.querySelectorAll("[data-city-panel]")];
+      if (!tabs.length) return;
+      const selectCity = (city, updateUrl = true) => {
+        const key = tabs.some((tab) => tab.dataset.city === city) ? city : "caldwell";
+        tabs.forEach((tab) => {
+          const active = tab.dataset.city === key;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => panel.classList.toggle("is-active", panel.dataset.cityPanel === key));
+        if (updateUrl) history.replaceState(null, "", `?city=${key}#service-areas`);
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectCity(tab.dataset.city));
+        tab.addEventListener("keydown", (event) => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          tabs[next].focus();
+          selectCity(tabs[next].dataset.city);
+        });
+      });
+      const requested = new URLSearchParams(location.search).get("city");
+      if (requested) selectCity(requested, false);
+    })();
   </script>
 <script>
 (() => {
